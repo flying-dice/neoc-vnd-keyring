@@ -1,0 +1,64 @@
+[
+    {
+        "attempt": 1, 
+        "jobs": {
+            "one NeoC version": "success", 
+            "kit (linux/amd64)": "failure", 
+            "kit (linux/arm64)": "failure", 
+            "spec (aarch64-apple-darwin)": "success", 
+            "spec (x86_64-apple-darwin)": "success"
+        }, 
+        "commit": "aba9e496882a2ef30155630e91a20addb9dc8c1b", 
+        "run_number": 2, 
+        "platforms": {
+            "arm64": {
+                "coverage": {
+                    "units": {
+                        "total": 123, 
+                        "covered": 114
+                    }, 
+                    "features": {
+                        "total": 123, 
+                        "covered": 87
+                    }
+                }, 
+                "timings": {
+                    "get_password": 0.4705, 
+                    "entry": 2.052, 
+                    "set_password": 0.49699999999999994, 
+                    "set_secret": 0.4809999999999999, 
+                    "get_secret": 0.501, 
+                    "search_service_user": 6.123, 
+                    "get_absent": 1.4989999999999999, 
+                    "search_all": 54.762
+                }
+            }, 
+            "amd64": {
+                "coverage": {
+                    "units": {
+                        "total": 123, 
+                        "covered": 114
+                    }, 
+                    "features": {
+                        "total": 123, 
+                        "covered": 87
+                    }
+                }, 
+                "timings": {
+                    "get_password": 0.3175, 
+                    "entry": 2.016, 
+                    "set_password": 0.3185, 
+                    "set_secret": 0.29400000000000004, 
+                    "get_secret": 0.3275, 
+                    "search_service_user": 4.4165, 
+                    "get_absent": 1.0095, 
+                    "search_all": 37.5875
+                }
+            }
+        }, 
+        "run_id": 48215861527, 
+        "status": "failure", 
+        "runtime": "0.3.0", 
+        "date": "2026-12-09T02:47:22Z"
+    }
+]
