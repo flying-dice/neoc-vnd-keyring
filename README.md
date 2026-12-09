@@ -1,22 +1,9 @@
 # neoc-vnd-keyring
 
-[![Live CI status](https://github.com/flying-dice/neoc-vnd-keyring/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/flying-dice/neoc-vnd-keyring/actions/workflows/ci.yml)
-
-<a href="https://github.com/flying-dice/neoc-vnd-keyring/actions/workflows/ci.yml">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flying-dice/neoc-vnd-keyring/metrics/dashboard.dark.svg">
-    <img alt="Module health dashboard for keyring: feature coverage, unit coverage and performance. Click for the CI runs." src="https://raw.githubusercontent.com/flying-dice/neoc-vnd-keyring/metrics/dashboard.light.svg" width="420">
-  </picture>
-</a>
-
-The dashboard is read from this repository's dedicated `metrics` branch. The shared native-module CI workflow updates it
-after each push or manual run on `main`; a measurement that CI could not collect is shown as unavailable. Nothing is
-recorded here by hand. The CI badge above is live.
-
 `keyring` is the operating system's credential store as a native [NeoC](https://github.com/flying-dice/neoc) module:
 Keychain Services on macOS, the Credential Manager on Windows and the Secret Service on Linux, over the
 [`keyring`](https://crates.io/crates/keyring) and [`keyring-core`](https://crates.io/crates/keyring-core) crates. It is
-the linked `vnd:keyring` module ported to NeoC's native ABI (NeoC v0.3.2): the same functions, objects and typed errors,
+the linked `vnd:keyring` module ported to NeoC's native ABI (NeoC v0.3.3): the same functions, objects and typed errors,
 built as a shared library (`neoc-keyring.so`, `.dylib` on macOS) that `neoc` loads with `require("@keyring")`.
 
 ```luau
@@ -102,7 +89,7 @@ library name, in the project's `neoc.json` (`{ "allow": ["keyring"] }`) or on th
 `neoc run --allow keyring main.luau`. The older bare-name lookup (`require("keyring")` with `LUA_CPATH`) still works in
 v0.3.2 but is deprecated and retired after it. Don't commit `native/`. Native modules aren't supported on Windows, and no archive is built for it, so
 the Credential Manager is not reachable through this module. See
-[NeoC's native-modules guide for v0.3.2](https://github.com/flying-dice/neoc/blob/v0.3.2/_docs/native-modules/neoc.md).
+[NeoC's native-modules guide for v0.3.3](https://github.com/flying-dice/neoc/blob/v0.3.3/_docs/native-modules/neoc.md).
 
 The archive's declarations, now at `native/types/keyring.d.luau`, declare `require("keyring")` only, so luau-lsp rejects
 `require("@keyring")` with them as they are. Leave that file as it is and give luau-lsp a copy that also accepts the alias,
@@ -126,7 +113,7 @@ Every check runs in the neoc module kit, the image of the NeoC version this modu
 root. It builds what it tests and writes reports to `bench/out/`:
 
 ```sh
-kit() { docker run --rm -v "$PWD:/work" -v neoc-kit-cache:/cache ghcr.io/flying-dice/neoc-module-kit:0.3.2 "$@"; }
+kit() { docker run --rm -v "$PWD:/work" -v neoc-kit-cache:/cache ghcr.io/flying-dice/neoc-module-kit:0.3.3 "$@"; }
 kit doctor --strict             # the pins and the DRY rules, as CI checks them; builds nothing
 kit spec                        # bench, then every feature against the built library
 kit spec --coverage --no-bench  # feature coverage of src/ lines, through the features alone
@@ -161,9 +148,9 @@ linked for Claude Code from `.claude/skills/`: [neoc-module-dev](.agents/skills/
 
 ## NeoC version
 
-This module builds against NeoC v0.3.2, pinned in four places that the kit refuses to see differ: `neoc-module` and
-`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.2"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.2` with
-`neoc: 0.3.2`), `release.yml` (`native-module-release.yml@v0.3.2` with `neoc: 0.3.2`) and the kit image (`:0.3.2`, above).
+This module builds against NeoC v0.3.3, pinned in four places that the kit refuses to see differ: `neoc-module` and
+`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.3"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.3` with
+`neoc: 0.3.3`), `release.yml` (`native-module-release.yml@v0.3.3` with `neoc: 0.3.3`) and the kit image (`:0.3.3`, above).
 To move to a newer NeoC, change all of them together and run `cargo update -p neoc-module -p neoc-module-spec`, then
 regenerate the declarations and run every check.
 
