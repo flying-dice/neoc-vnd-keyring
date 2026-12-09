@@ -8,8 +8,70 @@
             "spec (aarch64-apple-darwin)": "success", 
             "spec (x86_64-apple-darwin)": "success"
         }, 
-        "commit": "aba9e496882a2ef30155630e91a20addb9dc8c1b", 
+        "runtime": "0.3.0", 
         "run_number": 2, 
+        "platforms": {
+            "arm64": {
+                "coverage": {
+                    "features": {
+                        "total": 123, 
+                        "covered": 87
+                    }, 
+                    "units": {
+                        "total": 123, 
+                        "covered": 114
+                    }
+                }, 
+                "timings": {
+                    "get_password": 0.4705, 
+                    "entry": 2.052, 
+                    "set_password": 0.49699999999999994, 
+                    "set_secret": 0.4809999999999999, 
+                    "get_secret": 0.501, 
+                    "search_service_user": 6.123, 
+                    "search_all": 54.762, 
+                    "get_absent": 1.4989999999999999
+                }
+            }, 
+            "amd64": {
+                "coverage": {
+                    "features": {
+                        "total": 123, 
+                        "covered": 87
+                    }, 
+                    "units": {
+                        "total": 123, 
+                        "covered": 114
+                    }
+                }, 
+                "timings": {
+                    "get_password": 0.3175, 
+                    "entry": 2.016, 
+                    "set_password": 0.3185, 
+                    "set_secret": 0.29400000000000004, 
+                    "get_secret": 0.3275, 
+                    "search_service_user": 4.4165, 
+                    "search_all": 37.5875, 
+                    "get_absent": 1.0095
+                }
+            }
+        }, 
+        "run_id": 48215861527, 
+        "date": "2026-12-09T02:47:22Z", 
+        "commit": "aba9e496882a2ef30155630e91a20addb9dc8c1b", 
+        "status": "failure"
+    },
+    {
+        "attempt": 1, 
+        "jobs": {
+            "one NeoC version": "success", 
+            "kit (linux/amd64)": "failure", 
+            "kit (linux/arm64)": "failure", 
+            "spec (aarch64-apple-darwin)": "success", 
+            "spec (x86_64-apple-darwin)": "success"
+        }, 
+        "commit": "c718047fd5f2443cabc6fa5481a008d8a918458b", 
+        "run_number": 3, 
         "platforms": {
             "arm64": {
                 "coverage": {
@@ -23,15 +85,16 @@
                     }
                 }, 
                 "timings": {
-                    "get_password": 0.4705, 
-                    "entry": 2.052, 
-                    "set_password": 0.49699999999999994, 
-                    "set_secret": 0.4809999999999999, 
-                    "get_secret": 0.501, 
-                    "search_service_user": 6.123, 
-                    "get_absent": 1.4989999999999999, 
-                    "search_all": 54.762
-                }
+                    "get_password": 0.3565, 
+                    "entry": 1.144, 
+                    "set_password": 0.36250000000000004, 
+                    "set_secret": 0.35550000000000004, 
+                    "get_secret": 0.39499999999999996, 
+                    "search_service_user": 5.307, 
+                    "get_absent": 1.0645000000000002, 
+                    "search_all": 41.0125
+                }, 
+                "fingerprint": "9d1b2f192abe491f43718e830d57325e7739629e517b0e7830414a29a063e1de"
             }, 
             "amd64": {
                 "coverage": {
@@ -46,19 +109,20 @@
                 }, 
                 "timings": {
                     "get_password": 0.3175, 
-                    "entry": 2.016, 
-                    "set_password": 0.3185, 
-                    "set_secret": 0.29400000000000004, 
+                    "entry": 1.9989999999999999, 
+                    "set_password": 0.3145, 
+                    "set_secret": 0.2875, 
                     "get_secret": 0.3275, 
-                    "search_service_user": 4.4165, 
-                    "get_absent": 1.0095, 
-                    "search_all": 37.5875
-                }
+                    "search_service_user": 4.5065, 
+                    "get_absent": 1.0054999999999998, 
+                    "search_all": 37.498
+                }, 
+                "fingerprint": "e5a294d3b53fb4d93d2f82f0799e78c8a4b94a0711eca137de3e890d2fccf471"
             }
         }, 
-        "run_id": 48215861527, 
+        "run_id": 48281918001, 
         "status": "failure", 
-        "runtime": "0.3.0", 
-        "date": "2026-12-09T02:47:22Z"
+        "runtime": "0.3.1", 
+        "date": "2026-12-09T10:31:00Z"
     }
 ]
