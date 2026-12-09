@@ -2,13 +2,13 @@
     "attempt": 1, 
     "jobs": {
         "one NeoC version": "success", 
-        "kit (linux/amd64)": "failure", 
         "kit (linux/arm64)": "failure", 
+        "kit (linux/amd64)": "failure", 
         "spec (aarch64-apple-darwin)": "success", 
         "spec (x86_64-apple-darwin)": "success"
     }, 
-    "commit": "41e99534d9a7e337f4da0c1470e610191ab5354a", 
-    "run_number": 4, 
+    "commit": "b5eece2d04ffc17b5357b17acec3911160539c71", 
+    "run_number": 5, 
     "platforms": {
         "arm64": {
             "coverage": {
@@ -22,16 +22,16 @@
                 }
             }, 
             "timings": {
-                "get_password": 0.3575, 
-                "entry": 1.5595, 
-                "set_password": 0.36, 
-                "set_secret": 0.3545, 
-                "get_absent": 1.0695000000000001, 
-                "search_service_user": 5.2205, 
-                "search_all": 41.862, 
-                "get_secret": 0.39549999999999996
+                "search_all": 54.974000000000004, 
+                "entry": 1.934, 
+                "set_password": 0.5015, 
+                "set_secret": 0.48699999999999993, 
+                "get_secret": 0.49849999999999994, 
+                "search_service_user": 6.2924999999999995, 
+                "get_password": 0.46749999999999997, 
+                "get_absent": 1.515
             }, 
-            "fingerprint": "d5c75c75c8c4f75c9c80c584fbbd9deca4741daa4333ee8180557eb19f30f33b"
+            "fingerprint": "13523b3e72c1220d7c171fd6f8d4d9f77719f1a57c29c3b2ae3f563fcdc78427"
         }, 
         "amd64": {
             "coverage": {
@@ -45,20 +45,20 @@
                 }
             }, 
             "timings": {
-                "get_password": 0.315, 
-                "entry": 1.471, 
-                "set_password": 0.305, 
-                "set_secret": 0.2915, 
-                "get_absent": 0.9905, 
-                "search_service_user": 4.3725000000000005, 
-                "search_all": 37.267500000000005, 
-                "get_secret": 0.324
+                "search_all": 51.653, 
+                "entry": 2.1805, 
+                "set_password": 0.407, 
+                "set_secret": 0.38100000000000006, 
+                "get_secret": 0.427, 
+                "search_service_user": 5.614999999999999, 
+                "get_password": 0.4005, 
+                "get_absent": 1.405
             }, 
-            "fingerprint": "2f80369d679c28c5c7c288badcc84734c12f591bda4c3f50c1b105955b5b7f8e"
+            "fingerprint": "1074003a1179b36657b4abe11b2449c57afdc2237da551f39d53b87e9b304f1b"
         }
     }, 
-    "run_id": 48291626938, 
+    "run_id": 48409489483, 
     "status": "failure", 
-    "runtime": "0.3.2", 
-    "date": "2026-12-09T11:27:53Z"
+    "runtime": "0.3.3", 
+    "date": "2026-12-09T21:28:17Z"
 }
