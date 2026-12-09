@@ -1,0 +1,24 @@
+# The module kit's view of keyring: benched under neoc on `mock()` stores, in memory. Paths are relative to this file.
+
+[module]
+name = "keyring"       # the require and grant name
+path = ".."            # its cargo project
+
+[bench]                 # bench.lua, 8 trials (the kit's defaults)
+max_ratio = 1.5         # fail: more than 50% slower than the reference
+warn_ratio = 1.1        # warn: more than 10% slower
+
+# The reference is a keyed in-memory mock credential store written in Luau (bench.lute.luau), on the pinned Lute: Lute's
+# libraries and OpenResty have no credential store, so no platform keyring can be measured against on both runtimes.
+# It takes the same inputs and gives the same outputs as `mock()`; it is not a platform keyring and the ratios are not
+# an apples-to-apples claim about the binding. Nothing in the bench touches an operating-system credential store.
+[[reference]]
+name = "luau-keyed-mock-store"
+kind = "lute"          # bench.lute.luau on the pinned Lute (LUTE)
+# `search_service_user` is gated at the unchanged 1.5x / 1.1x: it ran 0.53x to 1.02x the reference in four kit runs. The
+# other operations are timed and reported, not gated: each is a handful of table accesses in Luau against a call that
+# crosses into the Rust store (`entry` 12-34x, get/set password and secret 4-12x, `get_absent` 12-19x) or, for
+# `search_all`, builds a userdata for each of its 202 results (1.3x to 2.0x, around the gate). Those ratios are real
+# costs of the binding as measured, not delays or failures hidden: gating them at 1.5x would fail the module for work
+# a mock table does not do.
+gate = ["search_service_user"]
